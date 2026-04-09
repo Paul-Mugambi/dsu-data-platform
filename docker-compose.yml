@@ -1,0 +1,74 @@
+# ============================================
+# PubMed + OpenAlex Database
+# Docker Compose for Windows (D: drive storage)
+# ============================================
+#
+# Prerequisites:
+#   - Docker Desktop for Windows installed
+#   - D:\PubMed\pgdata folder created
+#
+# Usage:
+#   docker-compose up -d
+#   docker-compose logs -f postgres
+#   docker-compose down
+#
+# Connect:
+#   Host: localhost
+#   Port: 5432
+#   Database: pubmed_db
+#   User: paul
+#   Password: (set below)
+# ============================================
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: pubmed_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pubmed_db
+      POSTGRES_USER: datalake
+      POSTGRES_PASSWORD: "M8t$$t$$W76%"
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d/sql:ro
+    shm_size: '512mb'
+    command: >
+      postgres
+        -c shared_buffers=1GB
+        -c work_mem=128MB
+        -c maintenance_work_mem=512MB
+        -c effective_cache_size=2GB
+        -c max_connections=50
+        -c wal_buffers=64MB
+        -c checkpoint_completion_target=0.9
+        -c random_page_cost=1.1
+        -c max_wal_size=2GB
+        -c log_min_duration_statement=1000
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datalake -d pubmed_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pubmed_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: paul.mugambi@technopolisgroup.com
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+    ports:
+      - "8080:80"
+    volumes:
+      - pgadmin:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  pgadmin:

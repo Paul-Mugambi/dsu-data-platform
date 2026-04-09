@@ -1,0 +1,157 @@
+name: Data Access Request
+description: Request a data slice from the DSU central database
+title: "[DATA REQUEST] — "
+labels: ["data-access-request"]
+assignees:
+  - paul-mugambi
+  - diogo
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        ## DSU Data Access Request
+        Complete all fields below. Your request will be reviewed by Paul or Diogo within 2 working days.
+
+  # ── REQUESTOR ────────────────────────────────────────────────────
+
+  - type: input
+    id: name
+    attributes:
+      label: Your full name
+    validations:
+      required: true
+
+  - type: input
+    id: team
+    attributes:
+      label: Team / Resource Group name
+    validations:
+      required: true
+
+  - type: input
+    id: azure_rg
+    attributes:
+      label: Azure Resource Group name
+      placeholder: e.g. rg-research-teamA
+    validations:
+      required: true
+
+  - type: input
+    id: azure_sub
+    attributes:
+      label: Azure Subscription ID
+      placeholder: e.g. xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+    validations:
+      required: true
+
+  - type: input
+    id: manager
+    attributes:
+      label: Manager who approved this request
+    validations:
+      required: true
+
+  # ── PROJECT ───────────────────────────────────────────────────────
+
+  - type: input
+    id: project_name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+
+  - type: textarea
+    id: project_description
+    attributes:
+      label: Project description
+      description: What are you analysing? What question are you trying to answer?
+      placeholder: We are investigating the relationship between clinical trial publication rates and open access status across European institutions...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: duration
+    attributes:
+      label: How long do you need the data?
+      options:
+        - One-off (single delivery)
+        - 3 months
+        - 6 months
+        - Ongoing (requires renewal every 6 months)
+    validations:
+      required: true
+
+  # ── DATA NEEDED ───────────────────────────────────────────────────
+
+  - type: checkboxes
+    id: sources
+    attributes:
+      label: Data sources needed
+      description: Select only what your project actually needs
+      options:
+        - label: PubMed
+        - label: OpenAlex
+        - label: Semantic Scholar
+        - label: PATSTAT
+        - label: Crunchbase
+        - label: Overton
+        - label: Meltwater
+        - label: Orbis
+
+  - type: input
+    id: date_from
+    attributes:
+      label: Date range — from
+      placeholder: "YYYY-MM-DD e.g. 2021-01-01"
+    validations:
+      required: true
+
+  - type: input
+    id: date_to
+    attributes:
+      label: Date range — to
+      placeholder: "YYYY-MM-DD e.g. 2026-12-31"
+    validations:
+      required: true
+
+  - type: textarea
+    id: specific_fields
+    attributes:
+      label: Specific tables or fields needed
+      description: Be as specific as possible. The more precise you are the smaller and cheaper your slice will be.
+      placeholder: |
+        From PubMed: publications, authors, mesh_terms
+        From OpenAlex: works, oa_status, cited_by_count
+        No need for grants, citations or raw XML
+    validations:
+      required: true
+
+  # ── ANALYSIS ─────────────────────────────────────────────────────
+
+  - type: textarea
+    id: analysis_plan
+    attributes:
+      label: What will you do with this data?
+      description: Brief description of your analysis — helps DSU verify licence compliance
+    validations:
+      required: true
+
+  - type: dropdown
+    id: external_sharing
+    attributes:
+      label: Will any results be shared externally?
+      options:
+        - "No — internal use only"
+        - "Yes — publication"
+        - "Yes — client report"
+        - "Yes — other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: external_sharing_detail
+    attributes:
+      label: If shared externally — please describe
+      description: Leave blank if internal only
